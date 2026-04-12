@@ -1,0 +1,15 @@
+name: devops-incident-env
+version: 1.0
+
+entry_point: app.py
+
+environment:
+  type: api
+  endpoints:
+    reset: /reset
+    step: /step
+    state: /state
+
+metadata:
+  description: DevOps Incident Response OpenEnv
+  author: chandu

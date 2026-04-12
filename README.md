@@ -1,73 +1,58 @@
-# 🗨️ Simple Rule-Based Chatbot
+---
+title: DevOps Incident Response OpenEnv
+emoji: 🚨
+colorFrom: red
+colorTo: yellow
+sdk: docker
+app_file: app.py
+pinned: false
+---
 
-## 📌 Project Overview
-This is a **basic rule-based chatbot** built in Python.  
-It takes user input from the console and responds with predefined replies.  
-The chatbot keeps running in a loop until the user types **"bye"**.  
+# 🚨 DevOps Incident Response OpenEnv
 
-This project demonstrates the use of:
-- **if-elif statements**
-- **functions**
-- **loops**
-- **basic input/output**
+A production-grade Reinforcement Learning environment simulating real-world DevOps incident response.
+
+Agents diagnose and resolve infrastructure incidents using:
+- Multi-step decision making
+- Cascading failure dynamics
+- SLA-based rewards
 
 ---
 
 ## ⚙️ Features
-- Responds to specific inputs:
-  - `"hello"` → `"Hi!"`
-  - `"how are you"` → `"I'm fine, thanks!"`
-  - `"bye"` → `"Goodbye!"`
-- Runs continuously until `"bye"` is entered.
-- Simple and beginner-friendly Python code.
-- Console-based interaction (no external libraries needed).
+
+- 🔁 Step-based RL environment (`reset`, `step`, `state`)
+- 📊 Real-time system metrics (CPU, memory, latency)
+- 🚨 Alert-driven incident simulation
+- 🧠 Context-aware actions
+- 🎯 Reward shaping (not binary)
 
 ---
 
-## 📂 Project Structure
-```
-rule_based_chatbot/
-│── chatbot.py       # Main Python program
-│── README.md        # Documentation (this file)
-```
+## 🧩 Tasks
+
+| ID | Difficulty | Description |
+|----|-----------|------------|
+| easy_cpu_spike | Easy | CPU spike on API |
+| medium_memory_db | Medium | Memory leak + DB issue |
+| hard_cascading_failure | Hard | Deployment → cache → system failure |
 
 ---
 
-## ▶️ How to Run
-1. **Clone or Download** this project.
-2. Open a terminal or command prompt.
-3. Navigate to the project folder.
-4. Run the program:
-   ```bash
-   python chatbot.py
-   ```
+## ⚡ API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|------------|
+| `/health` | GET | Check server |
+| `/reset` | POST | Start new episode |
+| `/step` | POST | Perform action |
+| `/state` | GET | Current state |
+| `/tasks` | GET | Available tasks |
 
 ---
 
-## 📝 Example Interaction
-```
-> hello
-Hi!
-> how are you
-I'm fine, thanks!
-> random text
-I didn't understand that.
-> bye
-Goodbye!
-```
+## 🚀 Running Locally
 
----
-
-## 🚀 Future Improvements
-- Add more responses for common phrases.
-- Support fuzzy matching (e.g., "helo" → "hello").
-- Handle variations with punctuation and capitalization.
-- Add a GUI or web interface.
-
----
-
-## 📖 Key Concepts Learned
-- Using `if-elif` for decision-making.
-- Writing reusable `functions`.
-- Implementing infinite loops with exit conditions.
-- Handling user input and printing output.
+```bash
+pip install -r requirements.txt
+uvicorn main_1:app --host 0.0.0.0 --port 8000
